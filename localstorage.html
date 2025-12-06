@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Storage & Local Storage</title>
+</head>
+<body>
+    
+    <input type="text" id="mosha" placeholder="Shkruaj Moshen...">
+    <button id="save-btn">Ruaj (Save)</button>
+    <button id="show-btn">Shfaq (show)</button>
+    <button id="delete-btn">Fshi (delete)</button>
+    <button id="clear-btn">Pastro (clear)</button>
+
+
+    <script>
+        // Qasja neper elementet e HTML
+        const input = document.getElementById("mosha")
+        const save_btn = document.getElementById("save-btn")
+        const show_btn = document.getElementById("show-btn")
+        const delete_btn = document.getElementById("delete-btn")
+        const clear_btn = document.getElementById("clear-btn")
+
+        //save
+        save_btn.addEventListener("click", () => {
+            const data = input.value;
+        // LocalStorage per ruajte  [key], [value]
+            localStorage.setItem("mosha", data)
+        })
+        //show
+        show_btn.addEventListener("click", () => {
+            // Localstorage per marrje          [key]
+            const data = localStorage.getItem("mosha")
+            alert("mosha juaj eshte " + data)
+        })
+
+        //delete
+        delete_btn.addEventListener("click", () => {
+            //LocalStorage per fshrije [key]
+            localStorage.removeItem("mosha")
+            alert("Vlerat u fshin nga LocalStorage")
+        })
+
+        //clear
+        clear_btn.addEventListener("click", () => {
+            //localStorage per ta pastru clear
+            localStorage.clear()
+        })
+    </script>
+</body>
+</html>
